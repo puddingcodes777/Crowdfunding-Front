@@ -25,27 +25,27 @@ export const uploadImage = async (formData: FormData): Promise<string> => {
   }
 }
 
-export const uploadJsonFile = async (jsonData: JSONData) => {
-  try {
-    const response = await fetch('https://api.pinata.cloud/pinning/pinJSONToIPFS', {
-      method: 'POST',
-      headers: {
-        pinata_api_key: config.pinata_api_key,
-        pinata_secret_api_key: config.pinata_secret_key,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(jsonData)
-    })
-    const result = await response.json()
-    if (response.ok) {
-      return result.IpfsHash
-    } else {
-      console.error('Error uploading JSON to Pinata:', result)
-    }
-  } catch (error) {
-    console.error('Network error:', error)
-  }
-}
+// export const uploadJsonFile = async (jsonData: JSONData) => {
+//   try {
+//     const response = await fetch('https://api.pinata.cloud/pinning/pinJSONToIPFS', {
+//       method: 'POST',
+//       headers: {
+//         pinata_api_key: config.pinata_api_key,
+//         pinata_secret_api_key: config.pinata_secret_key,
+//         'Content-Type': 'application/json'
+//       },
+//       body: JSON.stringify(jsonData)
+//     })
+//     const result = await response.json()
+//     if (response.ok) {
+//       return result.IpfsHash
+//     } else {
+//       console.error('Error uploading JSON to Pinata:', result)
+//     }
+//   } catch (error) {
+//     console.error('Network error:', error)
+//   }
+// }
 
 export const verifyWallet = async (signMsg: SignMsg) => {
   const axiosConfig = {
